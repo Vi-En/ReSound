@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=ReSound
+GenericName=Network Audio Streamer
+Comment=LAN-only, encrypted, low-latency audio streaming between Linux and Android
+Exec=resound-gui
+Icon=resound
+Terminal=false
+Categories=AudioVideo;
+Keywords=audio;relay;stream;pipewire;microphone;speaker;opus;android;
+StartupNotify=true

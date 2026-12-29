@@ -1,0 +1,43 @@
+# Maintainer: ReSound Contributors
+pkgname=resound
+pkgver=1.0.0
+pkgrel=1
+pkgdesc='Open-source, E2E-encrypted, ultra-low-latency AudioRelay alternative in C/C++ (PipeWire + Opus + XChaCha20-Poly1305)'
+arch=('x86_64' 'aarch64')
+url='https://github.com/Vi-En/ReSound'
+license=('MIT')
+depends=(
+    'pipewire'
+    'libpulse'
+    'opus'
+    'libsodium'
+    'qrencode'
+    'qt6-base'
+    'rnnoise'
+)
+makedepends=(
+    'gcc'
+    'make'
+    'pkgconf'
+)
+optdepends=(
+    'android-tools: USB cable streaming via adb reverse'
+)
+source=("${pkgname}-${pkgver}.tar.gz")
+sha256sums=('SKIP')
+
+build() {
+    cd "${srcdir}/${pkgname}-${pkgver}"
+    make PROFILE=release all
+}
+
+check() {
+    cd "${srcdir}/${pkgname}-${pkgver}"
+    make PROFILE=release test
+}
+
+package() {
+    cd "${srcdir}/${pkgname}-${pkgver}"
+    make DESTDIR="${pkgdir}" PREFIX=/usr install
+    install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/${pkgname}/LICENSE"
+}

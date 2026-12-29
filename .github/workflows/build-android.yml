@@ -1,0 +1,52 @@
+name: Build ReSound (Linux & Android)
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Linux dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential pkg-config libpipewire-0.3-dev libpulse-dev \
+            libopus-dev libsodium-dev libqrencode-dev qt6-base-dev desktop-file-utils
+      - name: Build and run tests
+        run: make PROFILE=release all test
+      - name: Build and run ASan/UBSan tests
+        run: make clean && make PROFILE=debug test
+      - name: Validate desktop entry
+        run: desktop-file-validate packaging/resound.desktop
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Setup Android SDK & NDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platforms;android-35 build-tools;35.0.0 ndk;27.2.12479018 cmake;3.22.1'
+      - name: Install ninja & gradle
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build curl autoconf automake libtool
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build Android dependencies and APK
+        env:
+          ANDROID_NDK_HOME: ${{ env.ANDROID_SDK_ROOT }}/ndk/27.2.12479018
+        run: bash scripts/build-android.sh
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: resound-android-apk
+          path: android/app/build/outputs/apk/debug/*.apk

@@ -1,0 +1,19 @@
+# Build artifacts
+build/
+*.o
+*.a
+*.so
+*.moc.cpp
+
+# Android local build files
+android/deps/
+android/.gradle/
+android/app/build/
+android/local.properties
+android/build/
+
+# IDE & OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
