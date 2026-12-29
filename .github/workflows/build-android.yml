@@ -56,7 +56,7 @@ jobs:
           sudo apt-get install -y ninja-build curl autoconf automake libtool
       - uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.10.2'
+          gradle-version: '8.11'
       - name: Build Android dependencies and APK
         env:
           ANDROID_NDK_HOME: ${{ env.ANDROID_SDK_ROOT }}/ndk/27.2.12479018

@@ -64,6 +64,8 @@ build_sodium_abi() {
     (
         cd "${WORK_DIR}/libsodium-${SODIUM_VER}"
         export ANDROID_NDK_HOME="${NDK}"
+        export NDK_PLATFORM="android-26"
+        sed -i 's/android-19/android-26/g; s/android-21/android-26/g' dist-build/android-*.sh
         ./dist-build/"${script_name}"
         mkdir -p "${out}/lib" "${out}/include"
         case "${abi}" in
