@@ -11,6 +11,16 @@ ReSound streams system audio, a dedicated virtual speaker sink, and a virtual mi
 - **Low-latency audio pipeline**: lock-free SPSC ring buffers, Opus (`RESTRICTED_LOWDELAY`, 2.5–20 ms, up to 510 kbps, FEC/PLC), lossless PCM16 and PCM32F (MTU-clamped for UDP), RFC 3550 adaptive jitter buffer, fractional drift resampling, and optional RNNoise microphone noise suppression on Linux.
 - **Native backends**: PipeWire (with virtual `Audio/Sink` and `Audio/Source`) and automatic PulseAudio fallback on Linux; AAudio (`EXCLUSIVE` with `SHARED` fallback) on Android.
 
+## Screenshots
+
+| Overview | Pairing |
+| :---: | :---: |
+| ![ReSound Overview](docs/screenshots/overview.png) | ![ReSound Pairing](docs/screenshots/pairing.png) |
+
+| Audio | Network |
+| :---: | :---: |
+| ![ReSound Audio Settings](docs/screenshots/audio.png) | ![ReSound Network Settings](docs/screenshots/network.png) |
+
 ## Dependencies (Linux)
 
 ### Arch Linux / CachyOS
