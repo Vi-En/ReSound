@@ -70,11 +70,13 @@ bool AAudioBackend::open_stream(bool is_input, uint32_t sample_rate, uint8_t cha
         AAudioStreamBuilder_setSampleRate(builder, static_cast<int32_t>(sample_rate));
         AAudioStreamBuilder_setChannelCount(builder, static_cast<int32_t>(channels));
         AAudioStreamBuilder_setFormat(builder, AAUDIO_FORMAT_PCM_FLOAT);
-        if (is_input) {
-            AAudioStreamBuilder_setInputPreset(builder, AAUDIO_INPUT_PRESET_VOICE_COMMUNICATION);
-        } else {
-            AAudioStreamBuilder_setUsage(builder, AAUDIO_USAGE_MEDIA);
-            AAudioStreamBuilder_setContentType(builder, AAUDIO_CONTENT_TYPE_MUSIC);
+        if (__builtin_available(android 28, *)) {
+            if (is_input) {
+                AAudioStreamBuilder_setInputPreset(builder, AAUDIO_INPUT_PRESET_VOICE_COMMUNICATION);
+            } else {
+                AAudioStreamBuilder_setUsage(builder, AAUDIO_USAGE_MEDIA);
+                AAudioStreamBuilder_setContentType(builder, AAUDIO_CONTENT_TYPE_MUSIC);
+            }
         }
         AAudioStreamBuilder_setFramesPerDataCallback(builder, static_cast<int32_t>(quantum_frames));
         AAudioStreamBuilder_setDataCallback(
